@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Poulls – Find Eco-Friendly Homes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-dark:  #2d6a4f;
+      --green-mid:   #40916c;
+      --green-light: #74c69d;
+      --green-pale:  #d8f3dc;
+      --green-bg:    #f0f7f2;
+      --white:       #ffffff;
+      --text-dark:   #1b3a2d;
+      --text-mid:    #4a6f5c;
+      --text-light:  #7a9e8c;
+      --shadow:      0 8px 32px rgba(45,106,79,0.12);
+      --shadow-lg:   0 20px 60px rgba(45,106,79,0.18);
+      --radius:      16px;
+      --radius-lg:   28px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--green-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVBAR ─────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(116,198,157,0.18);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 60px;
+      height: 70px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem; font-weight: 800;
+      color: var(--green-dark);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--green-light); }
+
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none; color: var(--text-mid);
+      font-size: 0.95rem; font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-dark); }
+
+    .nav-right { display: flex; align-items: center; gap: 16px; }
+
+    .btn-icon {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-mid); font-size: 1.1rem; display: flex; align-items: center;
+      transition: color 0.2s;
+    }
+    .btn-icon:hover { color: var(--green-dark); }
+
+    .btn-primary {
+      background: var(--green-dark); color: var(--white);
+      border: none; border-radius: 50px;
+      padding: 10px 24px; font-size: 0.9rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 8px;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .btn-primary:hover {
+      background: var(--green-mid);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(45,106,79,0.3);
+    }
+
+    /* ─── HERO ───────────────────────────────────── */
+    .hero {
+      position: relative; height: 100vh; min-height: 640px;
+      display: flex; align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(160deg, rgba(20,50,30,0.65) 0%, rgba(20,50,30,0.3) 60%, transparent 100%),
+        url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80') center/cover no-repeat;
+      transform: scale(1.04);
+      animation: heroZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom {
+      from { transform: scale(1.04); }
+      to   { transform: scale(1.10); }
+    }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 60px;
+      max-width: 620px;
+      animation: fadeUp 1s 0.2s both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.18);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      padding: 6px 16px; margin-bottom: 24px;
+      color: #fff; font-size: 0.82rem; font-weight: 500;
+    }
+    .hero-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--green-light);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.6; transform: scale(1.4); }
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.12; color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.82);
+      font-size: 1.05rem; line-height: 1.65;
+      margin-bottom: 36px; font-weight: 300;
+    }
+
+    .hero-cta {
+      display: flex; gap: 14px; flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--green-dark); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 14px 32px; font-size: 1rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s;
+      box-shadow: 0 8px 24px rgba(45,106,79,0.5);
+    }
+    .btn-hero-primary:hover {
+      background: var(--green-mid);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(45,106,79,0.55);
+    }
+
+    .btn-hero-outline {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(8px);
+      color: #fff; border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 50px;
+      padding: 14px 32px; font-size: 1rem; font-weight: 500;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.25s;
+    }
+    .btn-hero-outline:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ─── SEARCH BAR ─────────────────────────────── */
+    .search-section {
+      position: relative; z-index: 10;
+      display: flex; justify-content: center;
+      margin-top: -36px;
+      padding: 0 60px;
+      animation: fadeUp 1s 0.5s both;
+    }
+
+    .search-bar {
+      background: #fff;
+      border-radius: 80px;
+      box-shadow: var(--shadow-lg);
+      display: flex; align-items: center;
+      padding: 10px 10px 10px 28px;
+      gap: 0;
+      width: 100%; max-width: 820px;
+      border: 1.5px solid rgba(116,198,157,0.25);
+    }
+
+    .search-field {
+      flex: 1; border: none; outline: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; color: var(--text-dark);
+      background: transparent;
+      padding: 8px 0;
+    }
+    .search-field::placeholder { color: var(--text-light); }
+
+    .search-divider {
+      width: 1px; height: 32px;
+      background: var(--green-pale);
+      margin: 0 20px; flex-shrink: 0;
+    }
+
+    .search-icons {
+      display: flex; align-items: center; gap: 14px;
+      margin-right: 10px;
+      color: var(--text-light);
+    }
+    .search-icons svg { width: 18px; height: 18px; cursor: pointer; transition: color 0.2s; }
+    .search-icons svg:hover { color: var(--green-dark); }
+
+    .search-count {
+      background: var(--green-dark); color: #fff;
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .btn-search {
+      background: var(--green-dark); color: #fff;
+      border: none; border-radius: 60px;
+      padding: 14px 30px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .btn-search:hover { background: var(--green-mid); }
+
+    /* ─── ABOUT SECTION ──────────────────────────── */
+    .about-section {
+      padding: 90px 60px 70px;
+      display: flex; align-items: center; gap: 60px;
+      max-width: 1200px; margin: 0 auto;
+      animation: fadeUp 1s 0.3s both;
+    }
+
+    .about-image-wrap {
+      position: relative; flex-shrink: 0;
+    }
+
+    .about-image-main {
+      width: 340px; height: 290px; object-fit: cover;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: block;
+    }
+
+    .about-badge-green {
+      position: absolute; top: -18px; left: -18px;
+      background: var(--green-dark); color: #fff;
+      border-radius: 50%; width: 72px; height: 72px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 700; text-align: center; line-height: 1.3;
+      box-shadow: 0 6px 20px rgba(45,106,79,0.4);
+    }
+    .about-badge-green svg { margin-bottom: 2px; }
+
+    .about-badge-plant {
+      position: absolute; bottom: -16px; right: -16px;
+      background: #fff; border-radius: 50%;
+      width: 52px; height: 52px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: var(--shadow);
+      font-size: 1.5rem;
+    }
+
+    .about-text { flex: 1; }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 18px;
+      line-height: 1.2;
+    }
+
+    .about-text p {
+      color: var(--text-mid); font-size: 0.97rem;
+      line-height: 1.75; margin-bottom: 30px; font-weight: 300;
+    }
+
+    .about-cta {
+      display: flex; align-items: center; gap: 16px;
+    }
+
+    .btn-outline-green {
+      background: none;
+      border: 2px solid var(--green-dark); color: var(--green-dark);
+      border-radius: 50px; padding: 12px 28px;
+      font-size: 0.92rem; font-weight: 600; cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-outline-green:hover {
+      background: var(--green-dark); color: #fff;
+    }
+
+    .about-link {
+      color: var(--text-mid); font-size: 0.92rem;
+      font-weight: 500; text-decoration: none;
+      transition: color 0.2s;
+    }
+    .about-link:hover { color: var(--green-dark); }
+
+    /* ─── LISTINGS SECTION ───────────────────────── */
+    .listings-section {
+      padding: 0 60px 90px;
+      max-width: 1200px; margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center; margin-bottom: 50px;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; color: var(--green-dark); font-weight: 700;
+    }
+    .section-header p {
+      color: var(--text-mid); font-size: 0.97rem; margin-top: 10px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-img {
+      width: 100%; height: 200px; object-fit: cover;
+      display: block;
+      transition: transform 0.5s;
+    }
+    .card:hover .card-img { transform: scale(1.05); }
+    .card-img-wrap { overflow: hidden; }
+
+    .card-body { padding: 22px 22px 26px; }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--green-pale); color: var(--green-dark);
+      border-radius: 50px; padding: 4px 12px;
+      font-size: 0.72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.05rem; font-weight: 700;
+      color: var(--text-dark); margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      color: var(--text-mid); font-size: 0.88rem;
+      line-height: 1.65; margin-bottom: 20px; font-weight: 300;
+    }
+
+    .btn-card {
+      background: var(--green-dark); color: #fff;
+      border: none; border-radius: 50px;
+      padding: 10px 22px; font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: all 0.2s;
+    }
+    .btn-card:hover { background: var(--green-mid); }
+
+    /* ─── DOTS ───────────────────────────────────── */
+    .dots {
+      display: flex; justify-content: center; gap: 8px; margin-top: 40px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--green-pale); cursor: pointer; transition: background 0.2s;
+    }
+    .dot.active { background: var(--green-dark); }
+
+    /* ─── STATS STRIP ────────────────────────────── */
+    .stats-strip {
+      background: var(--green-dark);
+      padding: 50px 60px;
+      display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+    }
+    .stat { text-align: center; color: #fff; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 800;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.88rem; color: rgba(255,255,255,0.7);
+      margin-top: 6px; font-weight: 400;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--text-dark);
+      padding: 50px 60px 30px;
+      color: rgba(255,255,255,0.55);
+      font-size: 0.88rem;
+    }
+    .footer-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: #fff; font-weight: 800;
+    }
+    .footer-links {
+      display: flex; gap: 28px; list-style: none;
+    }
+    .footer-links a {
+      text-decoration: none; color: rgba(255,255,255,0.55);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-copy { margin-top: 30px; text-align: center; }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 900px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 24px; }
+      .search-section { padding: 0 24px; }
+      .search-bar { flex-wrap: wrap; border-radius: var(--radius-lg); padding: 18px; }
+      .search-divider { display: none; }
+      .about-section { flex-direction: column; padding: 60px 24px; gap: 40px; }
+      .about-image-main { width: 100%; }
+      .listings-section { padding: 0 24px 60px; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .stats-strip { gap: 40px; padding: 40px 24px; }
+      footer { padding: 40px 24px 24px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">Po<span>u</span>lls</div>
+    <ul class="nav-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Find</a></li>
+      <li><a href="#">Real Estate</a></li>
+      <li><a href="#">Council</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-icon" aria-label="Search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Get Help
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        Find Your Perfect Home
+      </div>
+      <h1>Find Eco-Friendly Homes Easily</h1>
+      <p>Featured one-stop destination to discover eco-friendly homes for every lifestyle. Live sustainably without compromise.</p>
+      <div class="hero-cta">
+        <button class="btn-hero-primary">Explore Homes</button>
+        <button class="btn-hero-outline">Learn More</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH BAR -->
+  <div class="search-section">
+    <div class="search-bar">
+      <input class="search-field" type="text" placeholder="Option: location or sale type…" />
+      <div class="search-divider"></div>
+      <input class="search-field" type="text" placeholder="Connect to nearby options…" />
+      <div class="search-icons">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <div class="search-count">1</div>
+      </div>
+      <button class="btn-search">Compare</button>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section">
+    <div class="about-image-wrap">
+      <div class="about-badge-green">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        Find<br/>Home
+      </div>
+      <img
+        class="about-image-main"
+        src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80"
+        alt="Eco-friendly house surrounded by nature"
+      />
+      <div class="about-badge-plant">🌿</div>
+    </div>
+    <div class="about-text">
+      <h2>Welcome to Treopps?</h2>
+      <p>Discover the perfect eco-friendly home that aligns with your values. Our platform connects you with certified sustainable properties that reduce your carbon footprint while maximising comfort and style. Thousands of trusted listings await you.</p>
+      <div class="about-cta">
+        <button class="btn-outline-green">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          Tour Area
+        </button>
+        <a class="about-link" href="#">Alerts &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LISTINGS -->
+  <section class="listings-section">
+    <div class="section-header">
+      <h2>10 Ways to Find Your Home?</h2>
+      <p>Browse our curated eco-friendly properties and sustainable living spaces.</p>
+    </div>
+    <div class="cards-grid">
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&q=80"
+            alt="Well Eco-Friendly Home"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Eco Home</span>
+          <div class="card-title">Well Eco-Friendly Homes</div>
+          <p class="card-desc">Enjoy thoughtfully designed spaces that prioritise energy efficiency and sustainable living for a greener tomorrow.</p>
+          <button class="btn-card">Limit Home</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=600&q=80"
+            alt="Sustainably Living Homes"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Sustainable</span>
+          <div class="card-title">Sustainably Living Homes</div>
+          <p class="card-desc">Preconfigured sustainable features that reduce your environmental impact while enhancing daily comfort and living quality.</p>
+          <button class="btn-card">Agent Cards</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-img-wrap">
+          <img class="card-img"
+            src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80"
+            alt="Comfortable Eco Lover"/>
+        </div>
+        <div class="card-body">
+          <span class="card-tag">Comfort</span>
+          <div class="card-title">Comfortable Eco Lover</div>
+          <p class="card-desc">Perfectly designed homes offering both eco-conscious living and luxurious comfort for the modern sustainable lifestyle.</p>
+          <button class="btn-card">Agent Cards</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stat">
+      <div class="stat-num">2,400+</div>
+      <div class="stat-label">Eco Homes Listed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Happy Homeowners</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">Cities Covered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">15yr</div>
+      <div class="stat-label">Industry Experience</div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Poulls</div>
+      <ul class="footer-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Find</a></li>
+        <li><a href="#">Real Estate</a></li>
+        <li><a href="#">Council</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-copy">
+      &copy; 2026 Poulls. All rights reserved. Built with 🌿 for a sustainable future.
+    </div>
+  </footer>
+
+</body>
+</html>
